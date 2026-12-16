@@ -1,0 +1,41 @@
+DIM N AS INTEGER
+DIM I AS INTEGER
+DIM Digit AS INTEGER
+DIM Temp AS STRING
+DIM Digits AS STRING
+
+Digits = "IVXLCDM"
+
+INPUT "Numero Natural: ", N
+
+I = 1
+Temp = ""
+
+DO WHILE N > 0
+    Digit = N MOD 10
+    N = N / 10 
+    SELECT CASE Digit
+        CASE 1
+            Temp = MID$(Digits, I, 1) + Temp
+        CASE 2
+            Temp = MID$(Digits, I, 1) + MID$(Digits, I, 1) + Temp
+        CASE 3
+            Temp = MID$(Digits, I, 1) + MID$(Digits, I, 1) + MID$(Digits, I, 1) + Temp
+        CASE 4
+            Temp = MID$(Digits, I, 2) + Temp
+        CASE 5
+            Temp = MID$(Digits, I + 1, 1) + Temp
+        CASE 6
+            Temp = MID$(Digits, I + 1, 1) + MID$(Digits, I, 1) + Temp
+        CASE 7
+            Temp = MID$(Digits, I + 1, 1) + MID$(Digits, I, 1) + MID$(Digits, I, 1) + Temp
+        CASE 8
+            Temp = MID$(Digits, I + 1, 1) + MID$(Digits, I, 1) + MID$(Digits, I, 1) + MID$(Digits, I, 1) + Temp
+        CASE 9
+            Temp = MID$(Digits, I, 1) + MID$(Digits, I + 2, 1) + Temp
+    END SELECT
+    
+    I = I + 2
+LOOP
+
+PRINT "Numero en Romano"; Temp
